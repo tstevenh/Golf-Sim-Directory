@@ -20,6 +20,7 @@ const footerLinks = {
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
     { label: "Blog", href: "/blog" },
+    { label: "Acquire GolfSimMap", href: "/for-sale" },
   ],
   legal: [
     { label: "Terms", href: "/terms" },
