@@ -55,17 +55,37 @@ async function count(
   }
 }
 
-async function rowCount(fn: "get_distinct_states" | "get_distinct_cities"): Promise<number | null> {
+// Supabase returns at most 1,000 rows per request, so page through venues and
+// count unique states and cities ourselves.
+async function placeCounts(): Promise<{ states: number | null; cities: number | null }> {
   try {
-    const { data } = await supabase.rpc(fn);
-    return data?.length ?? null;
+    const states = new Set<string>();
+    const cities = new Set<string>();
+    const pageSize = 1000;
+    for (let from = 0; from < 50000; from += pageSize) {
+      const { data, error } = await supabase
+        .from("venues")
+        .select("city, state")
+        .eq("status", "active")
+        .order("id", { ascending: true })
+        .range(from, from + pageSize - 1);
+      if (error) return { states: null, cities: null };
+      for (const v of data ?? []) {
+        const state = String(v.state ?? "").trim().toUpperCase();
+        const city = String(v.city ?? "").trim().toLowerCase();
+        if (state) states.add(state);
+        if (state && city) cities.add(`${state}|${city}`);
+      }
+      if (!data || data.length < pageSize) break;
+    }
+    return { states: states.size, cities: cities.size };
   } catch {
-    return null;
+    return { states: null, cities: null };
   }
 }
 
 async function getStats() {
-  const [venues, claimed, ownerAccounts, ownerSubmitted, withHardware, blogPosts, states, cities] =
+  const [venues, claimed, ownerAccounts, ownerSubmitted, withHardware, blogPosts, places] =
     await Promise.all([
       count(
         supabase.from("venues").select("id", { count: "exact", head: true }).eq("status", "active")
@@ -104,10 +124,10 @@ async function getStats() {
           .select("id", { count: "exact", head: true })
           .eq("is_published", true)
       ),
-      rowCount("get_distinct_states"),
-      rowCount("get_distinct_cities"),
+      placeCounts(),
     ]);
 
+  const { states, cities } = places;
   return { venues, claimed, ownerAccounts, ownerSubmitted, withHardware, blogPosts, states, cities };
 }
 
