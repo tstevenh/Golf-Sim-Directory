@@ -198,14 +198,11 @@ export default async function ForSalePage() {
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
-            <a
-              href={mailto}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-masters-green text-deep-black font-semibold rounded-md hover:opacity-90 transition-opacity"
-            >
+            <a href={mailto} className="btn-primary">
               <Mail className="w-4 h-4" />
-              Email {CONTACT_EMAIL}
+              Get in touch
             </a>
-            <span className="text-cream font-mono">
+            <span className="stat-cell text-cream font-mono text-sm">
               {ASKING_PRICE ? `Asking ${ASKING_PRICE}` : "Open to offers"}
             </span>
           </div>
@@ -346,18 +343,23 @@ export default async function ForSalePage() {
         </section>
 
         {/* CTA */}
-        <section className="border border-masters-green bg-charcoal p-6 md:p-8 text-center">
-          <h2 className="text-cream text-xl mb-2">Interested?</h2>
+        <section className="border border-masters-green/30 bg-masters-green/5 p-6 md:p-8 text-center">
+          <span className="text-masters-green text-xs font-mono uppercase tracking-widest">
+            Interested?
+          </span>
+          <h2 className="text-cream text-xl mt-3 mb-2">Let&apos;s talk</h2>
           <p className="text-muted mb-6">
-            Email me with a little about you and I&apos;ll send the full details.
+            Email {CONTACT_EMAIL} with a little about you and I&apos;ll send the full details.
           </p>
-          <a
-            href={mailto}
-            className="inline-flex items-center gap-2 px-5 py-3 bg-masters-green text-deep-black font-semibold rounded-md hover:opacity-90 transition-opacity"
-          >
-            <Mail className="w-4 h-4" />
-            {CONTACT_EMAIL}
-          </a>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <a href={mailto} className="btn-primary">
+              <Mail className="w-4 h-4" />
+              Get in touch
+            </a>
+            <Link href="/about" className="btn-outline">
+              About GolfSimMap
+            </Link>
+          </div>
           <p className="text-xs text-muted mt-6">
             Looking for a golf simulator instead?{" "}
             <Link href="/search" className="text-masters-green hover:underline">
