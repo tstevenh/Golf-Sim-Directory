@@ -68,6 +68,20 @@ export default async function DashboardPage() {
           </p>
         </div>
 
+        {/* Acquisition notice */}
+        <div className="mb-6 border border-default bg-charcoal px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="text-muted text-sm">
+            GolfSimMap is open to acquisition offers.
+          </p>
+          <Link
+            href="/for-sale"
+            className="inline-flex items-center gap-2 text-sm text-masters-green hover:underline shrink-0"
+          >
+            See details
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
         {/* Admin Links */}
         {userRole === "admin" && (
           <div className="mb-6 border border-default bg-charcoal p-6">
