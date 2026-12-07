@@ -174,8 +174,8 @@ export default async function ForSalePage() {
     },
     {
       icon: LineChart,
-      title: "Ready-to-sell product",
-      body: "A $29/month featured listing (homepage, state page, search and city placement) is set up, and owners have asked about it.",
+      title: "Monetization-ready",
+      body: "Passed Google AdSense review (ads ran May to December 2026, now off for a cleaner site). A $29/month featured listing is built and owners have already asked about it.",
     },
     {
       icon: Search,
@@ -213,8 +213,10 @@ export default async function ForSalePage() {
           </div>
           <h1 className="text-cream text-3xl md:text-4xl mb-4">GolfSimMap is for sale</h1>
           <p className="text-muted text-lg max-w-2xl">
-            A US directory of indoor golf simulator venues, with a growing owner network and organic
-            search traffic. Launched {LAUNCHED} and run by one person.
+            The US directory for indoor golf simulators: thousands of venue pages ranking on Google,
+            venue owners signing up every week, and a monetization path that&apos;s already built.
+            Launched {LAUNCHED} and run by one person, so it&apos;s ready for an owner with more time
+            to grow it.
           </p>
 
           <div className="mt-6 flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start">
@@ -314,8 +316,9 @@ export default async function ForSalePage() {
             <li className="flex items-start gap-3">
               <CheckCircle className="w-4 h-4 text-masters-green mt-0.5 shrink-0" />
               <span>
-                Not monetized yet. The featured listing product is set up but hasn&apos;t been sold,
-                so the site has no revenue to date.
+                No meaningful revenue yet. AdSense earned a small amount and has been switched off,
+                and the featured listing product is ready but hasn&apos;t been sold. The upside is
+                in the traffic, the venue data and the owners who already reach out.
               </span>
             </li>
             <li className="flex items-start gap-3">
